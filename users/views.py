@@ -1,15 +1,9 @@
-from itertools import product
-import json
-
-from django.shortcuts import render
-from rest_framework import viewsets, generics
-from django_filters.rest_framework import DjangoFilterBackend
-from rest_framework.filters import OrderingFilter
+from rest_framework import generics
 from rest_framework.permissions import AllowAny
 
-from .models import CustomUser, Payments
-from users.serializers import UserSerializer, PaymentSerializer
-from users import services
+from users.serializers import UserSerializer
+
+from .models import CustomUser
 
 
 class UserCreateAPIView(generics.CreateAPIView):
@@ -20,7 +14,7 @@ class UserCreateAPIView(generics.CreateAPIView):
     def perform_create(self, serializer):
         # Создаем пользователя, но не сохраняем его в базу данных
         user = serializer.validated_data
-        password = user.pop('password')  # Извлекаем пароль
+        password = user.pop("password")  # Извлекаем пароль
         # user_instance.username = user_instance.email
         user_instance = CustomUser(**user)  # Создаем экземпляр пользователя
         user_instance.set_password(password)  # Устанавливаем зашифрованный пароль
@@ -44,4 +38,5 @@ class UserUpdateAPIView(generics.UpdateAPIView):
 
 
 class UserDestroyAPIView(generics.DestroyAPIView):
+    serializer_class = UserSerializer
     queryset = CustomUser.objects.all()
