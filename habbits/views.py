@@ -21,14 +21,25 @@ class HabitCreateAPIView(generics.CreateAPIView):
         create_habit_task(habit)
 
 
-@extend_schema(summary="Получить список привычек")
+@extend_schema(summary="Получить список своих привычек")
 class HabitListAPIView(generics.ListAPIView):
     serializer_class = HabitSerializer
     permission_classes = [IsAuthenticated, IsOwner]
     pagination_class = HabitPagination
 
     def get_queryset(self):
-        return Habit.objects.filter(Q(user=self.request.user) | Q(is_public=True))
+        return Habit.objects.filter(user=self.request.user)
+
+
+@extend_schema(summary="Получить список открытых привычек")
+class HabitPublicListAPIView(generics.ListAPIView):
+    serializer_class = HabitSerializer
+    permission_classes = [IsAuthenticated, IsOwner]
+    pagination_class = HabitPagination
+
+    def get_queryset(self):
+        return Habit.objects.filter(is_public=True)
+
 
 
 @extend_schema(summary="Просмотр существующей привычки по ID")

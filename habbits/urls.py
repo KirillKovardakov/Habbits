@@ -12,6 +12,7 @@ router = DefaultRouter()
 urlpatterns = [
     path("habit/create/", views.HabitCreateAPIView.as_view(), name="habit-create"),
     path("habit/", views.HabitListAPIView.as_view(), name="habit-list"),
+    path("habit-public/", views.HabitPublicListAPIView.as_view(), name="habit-public-list"),
     path("habit/<int:pk>/", views.HabitRetrieveAPIView.as_view(), name="habit-get"),
     path(
         "habit/delete/<int:pk>/",
